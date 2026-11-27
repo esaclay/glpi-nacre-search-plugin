@@ -49,6 +49,23 @@ curl -sI https://commandes.lps.u-psud.fr/pics/logos/logo-GLPI-100-white.png
 
 Puis dans le navigateur (Ctrl+F5) : en-tête, `/index.php?noAUTO=1` (page login), menu replié, onglet.
 
+## Titre de page (« … - Commandes LPS » au lieu de « … - GLPI »)
+
+Fichier `apache-title.conf` : à coller dans le même bloc `<VirtualHost *:443>`.
+Évite que les favoris / raccourcis Firefox portent le suffixe « GLPI » (trois GLPI au labo).
+
+```bash
+a2enmod substitute filter
+apache2ctl configtest && systemctl reload apache2
+# Vérifier (le titre doit finir par « Commandes LPS ») :
+curl -s https://commandes.lps.u-psud.fr/index.php?noAUTO=1 | grep -io '<title>.*</title>'
+```
+
+Si le titre reste « GLPI » alors que la config est chargée, la réponse est probablement compressée
+avant la substitution (mod_deflate) : tester avec `curl -s --compressed …`, et en dernier recours
+poser `RequestHeader unset Accept-Encoding` dans le vhost (au prix de la compression).
+Revert : commenter le bloc → `systemctl reload apache2`.
+
 ## Revert
 
 Commenter le bloc dans le vhost → `systemctl reload apache2`. Les logos GLPI d'origine reviennent (fichiers jamais modifiés).
