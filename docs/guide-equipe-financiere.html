@@ -339,6 +339,15 @@
     .fields li { grid-template-columns: 1fr; row-gap: 0.3rem; }
   }
 
+  /* Icône GLPI reproduite dans le texte (ex. « M'associer ») */
+  .ico {
+    vertical-align: -0.15em;
+    padding: 0.1em;
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    box-sizing: content-box;
+  }
+
   .note-block {
     margin: 1.4rem 0;
     padding: 0.4rem 0 0.4rem 1.1rem;
@@ -517,6 +526,8 @@
           <span>
             <span class="h">Prise en charge<span class="who">Gestionnaire</span></span>
             <span class="b"><p>Le gestionnaire <strong>s'attribue lui-même</strong> les tickets des équipes dont il a la charge et passe le statut à <span class="field">En cours</span>. L'<strong>administratrice</strong> peut aussi répartir ou réattribuer un ticket selon les disponibilités et la charge de chacun (elle seule peut attribuer à quelqu'un d'autre).</p>
+            <p><strong>Pour s'attribuer un ticket</strong>&nbsp;: dans le bloc <em>Acteurs</em>, cliquer sur la petite icône <svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="personne" role="img"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg> à droite du champ <span class="field">Attribué à</span> (le champ lui-même est grisé, c'est normal). L'icône n'apparaît que tant que personne n'a pris le ticket&nbsp;; s'il est déjà attribué à un collègue, demander à l'administratrice de le réattribuer.</p>
+            <p><strong>Ne jamais se mettre en <span class="field">Demandeur</span></strong>, ni via ce champ ni via l'icône identique placée à côté de lui&nbsp;: le ticket resterait attribué à personne (les collègues ne sauraient pas qui le traite) et l'on recevrait les notifications destinées au demandeur. Le demandeur est toujours la personne qui a fait la demande.</p>
             <p>Le gestionnaire ouvre le ticket, <strong>télécharge les pièces jointes du demandeur</strong> et les <strong>enregistre sur les espaces de l'équipe</strong> — GLPI n'est pas un espace de stockage (<a href="#archivage">section&nbsp;4</a>).</p></span>
           </span>
         </li>
